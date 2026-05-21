@@ -1,0 +1,94 @@
+*{ 
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+        background-color: black;
+        color: white; overflow-x: hidden;
+        font-family: sans-serif;
+    }
+
+/* NAVBAR */
+
+nav{
+        width:100%;
+        padding:30px 8%;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+}
+
+.logo{
+        font-size:38px;
+        color:aqua;
+        font-family:Verdana, Geneva, Tahoma, sans-serif;
+        letter-spacing:4px;
+}
+
+nav ul{
+        display:flex;
+        gap:40px;
+        list-style:none
+}
+
+nav a{
+        text-decoration:none;
+        color:white;
+        font-size:18px;
+        transition:0.3s;
+}
+
+nav a:hover{
+    color:aqua;
+}
+
+/* OPTIONS */
+
+    .options{
+        padding:100px 8%;
+        display: flex;
+        gap: 40px;
+       
+    }
+
+    .one{
+        background:rgba(255,255,255,0.05);
+        border-radius:30px;
+        padding:40px;
+        text-align:center;
+        transition:0.5s;
+        border:1px solid rgba(255,255,255,0.1);
+        width: 30%;
+    }
+
+    .one:hover{
+        transform:translateY(-15px);
+        box-shadow:0 0 30px rgba(0,240,255,0.4);
+    }
+
+    .one img{
+        width: 150px;
+        height:220px;
+        object-fit:contain;
+        transition:0.5s;
+    }
+
+    .one h3{
+        margin-top:20px;
+        font-size:15px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1000px){
+
+        nav{
+            flex-direction:column;
+            gap:20px;
+        }
+
+    }
+
+
+

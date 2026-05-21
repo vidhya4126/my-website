@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viya Fashion</title>
+    <link rel="stylesheet" href="home.css">
+    
+</head>
+
+<body>
+    
+   <!-- Glow Effect -->
+    <div class="glow glowa"></div>
+    <div class="glow glowb"></div>
+
+    <!-- navbar  -->
+    <nav>
+        <h1 class="logo">VIYA FASHION</h1>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="#">My order</a></li>
+            <li><a href="#">Profile</a></li>
+        </ul>
+    </nav>
+
+ 
+    <!-- Hero -->
+    <section class="hero">
+
+        <div class="left">
+            <h2>
+                NOSTALGIA<br>
+                &nbsp;&nbsp; REDEFINED<br>
+            </h2>
+
+            <p>Classic eras reborn for the modern trendsetter.</p>
+
+            <button>Shop Now</button>
+
+        </div>
+
+        <div class="right">
+
+            <div class="fashion-card">
+
+                <img src="fashion_v.jpg" alt="">
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products">
+
+        <div class="card">
+
+            <img src="gown.jpg">
+            <h4>GOWN</h4>
+            <p>$100</p>
+            <button>Add To Cart</button>
+
+        </div>
+
+        <div class="card">
+
+            <img src="shirt.jpg">
+            <h4>SHIRT</h4>
+            <p>$120</p>
+            <button>Add To Cart</button>
+
+        </div>
+
+        <div class="card">
+
+            <img src="t-shirt.jpg">
+            <h4>T-SHIRT</h4>
+            <p>$80</p>
+            <button>Add To Cart</button>
+
+        </div>
+
+         <div class="card">
+
+            <img src="JEANS.jpg">
+            <h4>JEANS</h4>
+            <p>$180</p>
+            <button>Add To Cart</button>
+
+        </div>
+
+    </section> 
+
+    <footer class="footer-container">
+        <p>&copy; 2026 VIYA FASHION. All Rights Reserved.</p>
+    </footer>
+
+
+    <script>
+        const button = document.querySelector("button");
+        button.addEventListener("mouseenter", () =>{
+            button.innerHTML = "EXPLORE NOW 🚀";
+        });
+
+        button.addEventListener("mouseleave", () =>{
+            button.innerHTML="SHOP NOW";
+        });
+    </script>
+
+</body>
+</html>

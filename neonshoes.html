@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON SHOES</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+    font-family:'Poppins',sans-serif;
+}
+
+/* GLOW EFFECTS */
+
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:-1;
+}
+
+.glow1{
+    width:300px;
+    height:300px;
+    background:#00f0ff;
+    top:-100px;
+    left:-100px;
+}
+
+.glow2{
+    width:300px;
+    height:300px;
+    background:#ff00ff;
+    bottom:-100px;
+    right:-100px;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:30px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:38px;
+    color:#00f0ff;
+    font-family:'Orbitron',sans-serif;
+    letter-spacing:4px;
+}
+
+nav ul{
+    display:flex;
+    gap:40px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00f0ff;
+}
+
+/* HERO */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 8%;
+}
+
+/* LEFT */
+
+.left{
+    width:50%;
+}
+
+.left h2{
+    font-size:95px;
+    line-height:1;
+    font-family:'Orbitron',sans-serif;
+    background:linear-gradient(to right,#00f0ff,#ff00ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.left p{
+    margin-top:25px;
+    font-size:20px;
+    width:80%;
+    color:#cbd5e1;
+}
+
+.left button{
+    margin-top:40px;
+    padding:18px 45px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(to right,#00f0ff,#ff00ff);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.4s;
+    font-weight:bold;
+}
+
+.left button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 30px #00f0ff;
+}
+
+/* RIGHT */
+
+.right{
+    width:50%;
+    display:flex;
+    justify-content:center;
+}
+
+.shoe-card{
+    width:500px;
+    height:500px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:40px;
+    backdrop-filter:blur(20px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transform:rotate(-10deg);
+    transition:0.5s;
+}
+
+.shoe-card:hover{
+    transform:rotate(0deg) scale(1.05);
+}
+
+.shoe-card img{
+    width:120%;
+    filter:drop-shadow(0 0 30px #00f0ff);
+    animation:float 3s ease-in-out infinite;
+}
+
+/* FLOAT ANIMATION */
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+
+}
+
+/* PRODUCTS */
+
+.products{
+    padding:100px 8%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:40px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border-radius:30px;
+    padding:40px;
+    text-align:center;
+    transition:0.5s;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.card:hover{
+    transform:translateY(-15px);
+    box-shadow:0 0 30px rgba(0,240,255,0.4);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:contain;
+    transition:0.5s;
+}
+
+.card:hover img{
+    transform:scale(1.1) rotate(-8deg);
+}
+
+.card h3{
+    margin-top:20px;
+    font-size:28px;
+}
+
+.card p{
+    margin-top:10px;
+    color:#00f0ff;
+    font-size:22px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+        gap:60px;
+        padding-top:50px;
+    }
+
+    .left,
+    .right{
+        width:100%;
+    }
+
+    .left h2{
+        font-size:60px;
+    }
+
+    .left p{
+        width:100%;
+    }
+
+    .shoe-card{
+        width:350px;
+        height:350px;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:20px;
+    }
+
+}
+</style>
+
+<body>
+
+  <!-- GLOW EFFECTS -->
+
+  <div class="glow glow1"></div>
+  <div class="glow glow2"></div>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <h1 class="logo">NEON</h1>
+
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Collection</a></li>
+      <li><a href="#">New</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="left">
+
+      <h2>
+        FUTURE<br>
+        OF<br>
+        SNEAKERS
+      </h2>
+
+      <p>
+        Experience futuristic fashion with premium neon sneaker collections.
+      </p>
+
+      <button>SHOP NOW</button>
+
+    </div>
+
+    <div class="right">
+
+      <div class="shoe-card">
+
+        <img
+          src="https://pngimg.com/d/running_shoes_PNG5823.png"
+          alt=""
+        >
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PRODUCTS -->
+
+  <section class="products">
+
+    <div class="card">
+
+      <img src="https://pngimg.com/d/running_shoes_PNG5816.png">
+
+      <h3>NEON X</h3>
+
+      <p>$120</p>
+
+    </div>
+
+    <div class="card">
+
+      <img src="https://pngimg.com/d/running_shoes_PNG5818.png">
+
+      <h3>STREET PRO</h3>
+
+      <p>$150</p>
+
+    </div>
+
+    <div class="card">
+
+      <img src="https://pngimg.com/d/running_shoes_PNG5827.png">
+
+      <h3>FUTURE AIR</h3>
+
+      <p>$180</p>
+
+    </div>
+
+  </section>
+
+  <script>
+    const button = document.querySelector("button");
+
+        button.addEventListener("mouseenter", () => {
+
+            button.innerHTML = "EXPLORE NOW 🚀";
+
+        });
+
+        button.addEventListener("mouseleave", () => {
+
+            button.innerHTML = "SHOP NOW";
+
+        });
+
+        /* PARALLAX EFFECT */
+
+        document.addEventListener("mousemove", (e) => {
+
+            const shoe = document.querySelector(".shoe-card");
+
+            let x = (window.innerWidth / 2 - e.pageX) / 25;
+
+            let y = (window.innerHeight / 2 - e.pageY) / 25;
+
+            shoe.style.transform =
+                `rotateY(${x}deg) rotateX(${y}deg)`;
+
+        });
+  </script>
+
+</body>
+</html>

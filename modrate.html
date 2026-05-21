@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern E-Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ionicons for beautiful icons -->
+    <script type="module" src="https://unpkg.com"></script>
+</head>
+
+<style>
+    :root {
+    --primary-color: #222;
+    --accent-color: #ff4757;
+    --bg-light: #f8f9fa;
+    --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; background: #fff; position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo { font-size: 24px; font-weight: 700; text-decoration: none; color: var(--primary-color); }
+        .logo span { color: var(--accent-color); }
+
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li a { margin: 0 20px; text-decoration: none; color: #555; transition: var(--transition); }
+        .nav-links li a:hover { color: var(--accent-color); }
+
+        .hero {
+            height: 80vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('hero-bg.jpg') center/cover;
+            display: flex; align-items: center; justify-content: center; color: #fff; text-align: center;
+        }
+
+        .btn {
+            padding: 12px 30px; background: var(--accent-color); color: #fff; text-decoration: none; border-radius: 5px;
+        }
+
+        .product-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; padding: 50px 8%;
+        }
+
+        .product-card { background: #fff; border-radius: 10px; overflow: hidden; transition: var(--transition); }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        .img-box { position: relative; }
+        .img-box img { width: 100%; display: block; }
+        .add-cart {
+            position: absolute; bottom: -50px; left: 0; width: 100%; padding: 15px;
+            background: var(--primary-color); color: #fff; border: none; cursor: pointer; transition: var(--transition);
+        }
+
+        .product-card:hover .add-cart { bottom: 0; }
+</style>
+
+<body>
+
+    <header>
+        <a href="#" class="logo">LUXE<span>STORE</span></a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Shop</a></li>
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="icons">
+            <ion-icon name="search-outline"></ion-icon>
+            <ion-icon name="person-outline"></ion-icon>
+            <div class="cart-icon">
+                <ion-icon name="bag-handle-outline"></ion-icon>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elevate Your Style</h1>
+            <p>Discover the latest fashion trends with 30% off all new arrivals.</p>
+            <a href="#" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <section class="products">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="product-grid">
+            <!-- Product Card -->
+            <div class="product-card">
+                <div class="img-box">
+                    <img src="https://placeholder.com" alt="Product">
+                    <button class="add-cart" onclick="addToCart()">Add to Bag</button>
+                </div>
+                <div class="details">
+                    <h3>Minimalist Watch</h3>
+                    <p>$120.00</p>
+                </div>
+            </div>
+            <!-- Repeat cards as needed -->
+        </div>
+    </section>
+
+    <script>
+        let count = 0;
+        const cartCountElement = document.getElementById('cart-count');
+
+        function addToCart() {
+            count++;
+            cartCountElement.innerText = count;
+            
+            // Quick animation effect for the badge
+            cartCountElement.style.transform = "scale(1.2)";
+            setTimeout(() => {
+                cartCountElement.style.transform = "scale(1)";
+            }, 200);
+        }
+
+        // Optional: Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Shop Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<style>
+    /* style.css */
+    * { margin: 0; padding: 0; 
+        box-sizing: border-box;
+        font-family: Arial, sans-serif; 
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        background: #333;
+        color: white;
+    }
+
+    header ul { display: flex; list-style: none; }
+    header ul li { margin-right: 20px; }
+    header a { color: white; text-decoration: none; }
+
+    .hero {
+        height: 400px;
+        background: #f4f4f4;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        padding: 40px;
+    }
+
+    .product-card {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .product-card img { width: 100%; height: auto; }
+    .btn { padding: 10px 20px; background: orange; border: none; cursor: pointer; }
+
+    /* Responsive Menu Hidden by Default */
+    @media (max-width: 768px) {
+        #nav-menu { display: none; }
+    }
+
+</style>
+
+<body>
+    <header>
+        <div class="logo">E-Shop</div>
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search products...">
+        </div>
+        <button id="menu-toggle">☰</button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>New Season Arrivals</h1>
+            <p>Check out all the new trends</p>
+            <button class="btn">Shop Now</button>
+        </section>
+
+        <section class="products">
+            <h2>Featured Products</h2>
+            <div class="product-grid">
+                <!-- Example Product Card -->
+                <div class="product-card">
+                    <img src="product1.jpg" alt="Product 1">
+                    <h3>Classic T-Shirt</h3>
+                    <p>$19.99</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <!-- Add more cards as needed -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 E-Shop. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // script.js
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.getElementById('menu-toggle');
+            const navMenu = document.getElementById('nav-menu');
+
+            // Toggle Mobile Menu
+            menuToggle.addEventListener('click', () => {
+                navMenu.style.display = navMenu.style.display === 'block' ? 'none' : 'block';
+            });
+
+            // Simple Search Feedback
+            const searchInput = document.querySelector('.search-bar input');
+            searchInput.addEventListener('input', (e) => {
+                console.log(`Searching for: ${e.target.value}`);
+                // Here you would typically filter product elements
+            });
+        });
+
+    </script>
+</body>
+</html>

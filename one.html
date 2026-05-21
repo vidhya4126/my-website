@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Landing Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    background:#0f172a;
+    color:white;
+    position:relative;
+}
+
+/* Animated Background */
+
+.background{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        45deg,
+        #ff006e,
+        #3a86ff,
+        #8338ec,
+        #06d6a0
+    );
+    background-size:400% 400%;
+    animation:gradient 12s ease infinite;
+    z-index:-2;
+}
+
+@keyframes gradient{
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* Navbar */
+
+header{
+    width:100%;
+    padding:20px 60px;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:600;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00f5d4;
+}
+
+/* Hero Section */
+
+.hero{
+    height:85vh;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:50px;
+}
+
+/* Content */
+
+.content{
+    width:50%;
+}
+
+.content h2{
+    font-size:65px;
+    line-height:1.2;
+}
+
+#typing{
+    color:#00f5d4;
+}
+
+.content p{
+    margin-top:20px;
+    font-size:20px;
+    width:80%;
+    color:#e2e8f0;
+}
+
+/* Button */
+
+button{
+    margin-top:35px;
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    font-size:18px;
+    cursor:pointer;
+    background:white;
+    color:#111;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#00f5d4;
+    box-shadow:0 0 25px #00f5d4;
+}
+
+/* Glass Card */
+
+.card{
+    width:320px;
+    padding:40px;
+    border-radius:25px;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+
+    transition:0.5s;
+}
+
+.card:hover{
+    transform:translateY(-15px) rotate(2deg);
+}
+
+.card h3{
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+.card p{
+    font-size:18px;
+    line-height:1.6;
+    color:#f1f5f9;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+        gap:40px;
+    }
+
+    .content{
+        width:100%;
+    }
+
+    .content p{
+        width:100%;
+    }
+
+    .content h2{
+        font-size:45px;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:20px;
+    }
+
+}
+</style>
+
+<body>
+
+    <div class="background"></div>
+
+    <header>
+        <nav>
+            <h1 class="logo">Nova</h1>
+
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+
+        <div class="content">
+            <h2>
+                Build Amazing
+                <span id="typing"></span>
+            </h2>
+
+            <p>
+                Modern websites with beautiful UI using only HTML, CSS and JavaScript.
+            </p>
+
+            <button id="btn">Explore More</button>
+        </div>
+
+        <div class="card">
+            <h3>Creative Design</h3>
+            <p>
+                Smooth animations, modern layout, responsive design and interactive elements.
+            </p>
+        </div>
+
+    </section>
+
+    <script>
+        const words = [
+            "Websites",
+            "Experiences",
+            "Animations",
+            "Interfaces"
+        ];
+
+        let wordIndex = 0;
+        let charIndex = 0;
+
+        const typing = document.getElementById("typing");
+
+        function typeEffect() {
+
+            if(charIndex < words[wordIndex].length){
+
+                typing.textContent += words[wordIndex].charAt(charIndex);
+
+                charIndex++;
+
+                setTimeout(typeEffect, 120);
+
+            } else {
+
+                setTimeout(eraseEffect, 1500);
+            }
+        }
+
+        function eraseEffect(){
+
+            if(charIndex > 0){
+
+                typing.textContent =
+                    words[wordIndex].substring(0, charIndex - 1);
+
+                charIndex--;
+
+                setTimeout(eraseEffect, 80);
+
+            } else {
+
+                wordIndex++;
+
+                if(wordIndex >= words.length){
+                    wordIndex = 0;
+                }
+
+                setTimeout(typeEffect, 300);
+            }
+        }
+
+        typeEffect();
+
+        /* Button Click */
+
+        document.getElementById("btn")
+        .addEventListener("click", () => {
+
+            alert("Welcome to your creative website!");
+        });
+    </script>
+</body>
+</html>

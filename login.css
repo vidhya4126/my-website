@@ -1,0 +1,144 @@
+*{ 
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+        background-color: black;
+        color: white; overflow-x: hidden;
+        font-family: sans-serif;
+    }
+
+/* GLOW EFFECTS */
+
+    .glow{
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        z-index: -1;
+    }
+
+    .glowa{
+        width: 250px; height: 250px;
+        background-color:aqua ;
+        top: 100px; left: 100px;
+    }
+
+    .glowb{
+        width: 250px; height: 250px;
+        background-color:#ff00ff ;
+        bottom: -100px; right: -100px;
+    }
+
+/* NAVBAR */
+
+    nav{
+        width:100%;
+        padding:30px 8%;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
+
+    .logo{
+        font-size:38px;
+        color:aqua;
+        font-family:Verdana, Geneva, Tahoma, sans-serif;
+        letter-spacing:4px;
+    }
+
+    nav ul{
+        display:flex;
+        gap:40px;
+        list-style:none
+    }
+
+    nav a{
+        text-decoration:none;
+        color:white;
+        font-size:18px;
+        transition:0.3s;
+    }
+
+    nav a:hover{
+    color:aqua;
+    }
+
+/* HERO */
+
+    .hero{
+        min-height:90vh;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding:0 8%;
+    }
+
+/* LEFT */
+
+    .left-one{
+        width: 50%;
+    }
+
+    .left-one h2{
+        font-size:55px;
+        line-height:1;
+        font-family:Verdana, Geneva, Tahoma, sans-serif;
+    }
+  
+
+    .left-one p{
+        margin: 50px;
+        font-size:20px;
+        width:80%;
+        color:#cbd5e1;
+    }
+
+/* RIGHT */
+
+    .right-one{
+        width:70%;
+        display:flex;
+        justify-content:center;
+    }    
+
+    .bg-card{
+        width: 60%;
+        height: 60%;
+    }    
+
+/* RESPONSIVE */
+
+    @media(max-width:1000px){
+
+        .hero{
+            flex-direction:column;
+            text-align:center;
+            gap:60px;
+            padding-top:50px;
+        }
+
+        .left-one,
+        .right-one{
+                width:100%;
+        }
+
+        .left-one h2{
+                font-size:60px;
+        }
+
+        .left-one p{
+                width:100%;
+        }
+
+        .bg-card{
+                width:700px;
+                height:700px;
+        }
+
+        nav{
+            flex-direction:column;
+            gap:20px;
+        }
+
+    }   
